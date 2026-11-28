@@ -1,21 +1,33 @@
 package com.example.monitoramento_maquinas.Controller;
 
-import com.example.monitoramento_maquinas.model.Livro;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
-import java.util.*;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.monitoramento_maquinas.model.Livro;
 
 @RestController
-@RequestMapping("/")
+@RequestMapping("/biblioteca")
 public class LivroController {
 
     private List<Livro> listaLivros = new ArrayList<>();
     private Long contadorId = 1L;
 
     // a) Página inicial
-    @GetMapping
-    public Map<String, String> paginaInicial() {
+    @GetMapping("/biblioteca")
+public Map<String, String> paginaInicial() {
         Map<String, String> resposta = new HashMap<>();
         resposta.put("mensagem", "Bem-vindo ao sistema de gerenciamento da Biblioteca CloudTech Solutions");
         return resposta;
