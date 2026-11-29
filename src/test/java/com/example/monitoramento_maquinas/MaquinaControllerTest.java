@@ -1,16 +1,18 @@
 
 package com.example.monitoramento_maquinas;
 
-import com.example.monitoramento_maquinas.Controller.MaquinaController;
-import com.example.monitoramento_maquinas.model.Maquina;
+import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.ResponseEntity;
 
-import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.*;
+import com.example.monitoramento_maquinas.Controller.MaquinaController;
+import com.example.monitoramento_maquinas.model.Maquina;
 
 class MaquinaControllerTest {
 
@@ -97,5 +99,15 @@ class MaquinaControllerTest {
 
         assertEquals(204, resposta.getStatusCode().value());
         assertTrue(controller.listarMaquinas().getBody().isEmpty());
+    }
+
+    @Test
+    void deveRetornar404QuandoMaquinaNaoExistir() {
+
+        ResponseEntity<Maquina> resposta =
+                controller.buscarPorId(999L);
+
+        assertEquals(404, resposta.getStatusCode().value());
+        assertNull(resposta.getBody());
     }
 }
