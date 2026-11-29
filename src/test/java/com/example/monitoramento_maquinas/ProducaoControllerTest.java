@@ -61,4 +61,11 @@ public class ProducaoControllerTest {
                 .andExpect(jsonPath("$[0].horarioAcionamento").value("08:30"))
                 .andExpect(jsonPath("$[0].pecasProduzidas").value(150));
     }
+    @Test
+void deveRetornarListaVaziaQuandoNaoExistirProducao() throws Exception {
+
+    mockMvc.perform(get("/producao"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$").isEmpty());
+}
 }
