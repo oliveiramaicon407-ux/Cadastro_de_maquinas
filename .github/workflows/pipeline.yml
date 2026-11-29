@@ -3,9 +3,9 @@ name: CI Pipeline - Monitoramento de Maquinas
 
 on:
   push:
-    branches: [ "main", "master", "feature/**" ]
+    branches: [ "main", "master", "develop", "feature/**" ]
   pull_request:
-    branches: [ "main", "master" ]
+    branches: [ "main", "master", "develop" ]
 
 jobs:
   build:
@@ -27,5 +27,12 @@ jobs:
       with:
         maven-version: '3.9.9'
 
-    - name: Compilar e testar
-      run: mvn clean test
+    - name: Compilar, testar e gerar JAR
+      run: mvn clean package
+
+    - name: Armazenar arquivo JAR
+      uses: actions/upload-artifact@v4
+      with:
+        name: monitoramento-maquinas-jar
+        path: target/*.jar
+        if-no-files-found: error
