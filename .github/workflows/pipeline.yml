@@ -13,17 +13,17 @@ jobs:
 
     steps:
     - name: Copiar codigo do repositorio
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     - name: Configurar o JDK 17
-      uses: actions/setup-java@v4
+      uses: actions/setup-java@v6
       with:
         java-version: '17'
         distribution: 'temurin'
         cache: maven
 
     - name: Configurar Maven
-      uses: stCarolas/setup-maven@v5
+      uses: stCarolas/setup-maven@v5.1
       with:
         maven-version: '3.9.9'
 
