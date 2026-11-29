@@ -26,7 +26,7 @@ public class LivroController {
     private Long contadorId = 1L;
 
     // a) Página inicial
-    @GetMapping("/biblioteca")
+    @GetMapping
 public Map<String, String> paginaInicial() {
         Map<String, String> resposta = new HashMap<>();
         resposta.put("mensagem", "Bem-vindo ao sistema de gerenciamento da Biblioteca CloudTech Solutions");
